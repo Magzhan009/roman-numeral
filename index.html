@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      background: whitesmoke;
+      font-family: "Times New Roman", Times, serif;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+    }
+    .container {
+      width: 400px;
+      text-align: center;
+    }
+    .card {
+      background: rgb(35, 35, 81);
+      color: white;
+      padding: 30px;
+    }
+    h1 {
+      margin-bottom: 30px;
+    }
+    label {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 15px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    input {
+      width: 80%;
+      padding: 15px;
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+    button {
+      width: 80%;
+      padding: 13px;
+      font-size: 20px;
+      background: orange;
+      border: none;
+    }
+    .result {
+      margin-top: 20px;
+      background: rgb(35, 35, 81);
+      padding: 20px;
+      color: white;
+      font-size: 30px;
+      letter-spacing: 3px;
+    }
+  </style>
+  <body>
+    <div class="container">
+      <h1>ROMAN NUMERAL <br />CONVENTER</h1>
+      <div class="card">
+        <label>Enter a Number:</label>
+        <input id="numberInput" type="number" min="1" max="3999" />
+        <button onclick="convert()">Convert</button>
+      </div>
+      <div class="result" id="result">-</div>
+    </div>
+    <script>
+      function convert() {
+        const num = Number(document.getElementById("numberInput").value);
+        const result = document.getElementById("result");
+
+        if (!num || num < 1 || num > 3999) {
+          result.textContent = "INVALID";
+          return;
+        }
+
+        const romanMap = [
+          { value: 1000, symbol: "M" },
+          { value: 900, symbol: "CM" },
+          { value: 500, symbol: "D" },
+          { value: 400, symbol: "CD" },
+          { value: 100, symbol: "C" },
+          { value: 90, symbol: "XC" },
+          { value: 50, symbol: "L" },
+          { value: 40, symbol: "XL" },
+          { value: 10, symbol: "X" },
+          { value: 9, symbol: "IX" },
+          { value: 5, symbol: "V" },
+          { value: 4, symbol: "IV" },
+          { value: 1, symbol: "I" },
+        ];
+        let roman = "";
+        let number = num;
+
+        for (let item of romanMap) {
+          while (number >= item.value) {
+            roman += item.symbol;
+            number -= item.value;
+          }
+        }
+        result.textContent = roman;
+      }
+    </script>
+  </body>
+</html>
